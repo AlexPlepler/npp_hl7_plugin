@@ -1,5 +1,7 @@
 # NppHl7 — HL7 v2 helper for Notepad++
 
+[![Build](https://github.com/AlexPlepler/npp_hl7_plugin/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AlexPlepler/npp_hl7_plugin/actions/workflows/build.yml)
+
 A Notepad++ (64-bit) plugin for reading HL7 v2 messages.
 
 - **Status bar:** move the caret and the status bar shows where you are and what it means, e.g. `PID-5.1  Patient Name – Family Name`. Repetitions show as `PID-3[2].1`, subcomponents as `OBX-5.1.2`.
