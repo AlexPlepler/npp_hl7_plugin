@@ -1,0 +1,36 @@
+name: Sync release notes
+
+# Copies each "### vX.Y.Z" section of the README's "## Release notes" onto the
+# matching GitHub release, whenever the README changes on main.
+on:
+  push:
+    branches: [main]
+    paths: [README.md]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Update release notes from README
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tags = gh release list --limit 100 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($tag in $tags) {
+            $file = Join-Path $env:RUNNER_TEMP "notes-$tag.md"
+            & ./.github/scripts/release-notes.ps1 -Tag $tag -Out $file
+            if ($LASTEXITCODE -ne 0) { continue }
+            gh release edit $tag --notes-file $file
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            "Updated $tag"
+          }
+          exit 0

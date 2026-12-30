@@ -32,6 +32,8 @@ GitHub Actions runs the tests and builds the DLL on every push (`.github/workflo
 
 To publish a release, push a tag, e.g. `git tag v0.1.0` then `git push origin v0.1.0`. The workflow builds it and creates a GitHub release named after the tag, with `NppHl7.dll` attached. The DLL's version comes from the tag (`v0.2.0` gives 0.2.0); tags must look like `v1.2.3`, or the build fails. Local and branch builds use 0.1.0 unless you pass `-p:PluginVersion=1.2.3` to MSBuild.
 
+Release descriptions come from the [Release notes](#release-notes) below: add a `### vX.Y.Z` section before pushing the tag, and it becomes that release's description (without one, GitHub generates notes from the commits). Editing a section later and pushing to `main` updates the published release too.
+
 ## Install
 
 1. Close Notepad++.
