@@ -17,7 +17,8 @@ namespace Kbg.NppPluginNET
         internal static void CommandMenuInit()
         {
             PluginBase.SetCommand(IdShowTree, "Show message tree", ToggleTree);
-            PluginBase.SetCommand(1, "About NppHl7", ShowAbout);
+            PluginBase.SetCommand(1, "Format message (one segment per line)", FormatCommand.Run);
+            PluginBase.SetCommand(2, "About NppHl7", ShowAbout);
         }
 
         internal static void SetToolBarIcons() { }
@@ -61,7 +62,8 @@ namespace Kbg.NppPluginNET
             MessageBox.Show(
                 "NppHl7 – HL7 v2 helper for Notepad++\r\n\r\n" +
                 "• Status bar: HL7 path and field name at the caret (HL7 2.5 names)\r\n" +
-                "• Show message tree: segments, fields and components; click to select",
+                "• Show message tree: segments, fields and components; click to select\r\n" +
+                "• Format message: puts each segment on its own line (selection or whole file)",
                 PluginName, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }

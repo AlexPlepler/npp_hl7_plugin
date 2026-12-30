@@ -20,5 +20,13 @@ namespace Hl7.Core.Tests
 
         [Fact]
         public void Crlf_target_keeps_crlf() => Assert.Equal("a\r\nb", MessageFormatter.SplitSegments("a\r\nb", "\r\n"));
+
+        [Theory]
+        [InlineData(0, "\r\n")]
+        [InlineData(1, "\r")]
+        [InlineData(2, "\n")]
+        [InlineData(99, "\r\n")]
+        public void Eol_from_scintilla_mode(int mode, string expected) =>
+            Assert.Equal(expected, MessageFormatter.EolFromScintillaMode(mode));
     }
 }
