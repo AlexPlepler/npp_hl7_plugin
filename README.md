@@ -30,6 +30,8 @@ The output is `src\NppHl7\bin\Release-x64\NppHl7.dll`.
 
 GitHub Actions runs the tests and builds the DLL on every push (`.github/workflows/build.yml`). The built DLL is attached to each run as the `NppHl7-x64` artifact.
 
+To publish a release, push a tag, e.g. `git tag v0.1.0` then `git push origin v0.1.0`. The workflow builds it and creates a GitHub release named after the tag, with `NppHl7.dll` attached.
+
 ## Install
 
 1. Close Notepad++.
