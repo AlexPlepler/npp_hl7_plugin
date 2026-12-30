@@ -50,6 +50,19 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
+  <!-- DLL version: pass -p:PluginVersion=1.2.3 (CI takes it from the git tag). -->
+  <PropertyGroup>
+    <PluginVersion Condition="'$(PluginVersion)' == ''">0.1.0</PluginVersion>
+  </PropertyGroup>
+  <Target Name="GenerateVersionInfo" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <VersionAttribute Include="System.Reflection.AssemblyVersionAttribute"><_Parameter1>$(PluginVersion)</_Parameter1></VersionAttribute>
+      <VersionAttribute Include="System.Reflection.AssemblyFileVersionAttribute"><_Parameter1>$(PluginVersion)</_Parameter1></VersionAttribute>
+    </ItemGroup>
+    <WriteCodeFragment Language="C#" AssemblyAttributes="@(VersionAttribute)" OutputFile="$(IntermediateOutputPath)VersionInfo.g.cs">
+      <Output TaskParameter="OutputFile" ItemName="Compile" />
+    </WriteCodeFragment>
+  </Target>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Condition="Exists($(PkgUnmanagedExports_Repack_Upgrade))" Project="$(PkgUnmanagedExports_Repack_Upgrade)\build\UnmanagedExports.Repack.Upgrade.targets" />
 </Project>

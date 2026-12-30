@@ -14,6 +14,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      # Tag v1.2.3 -> DLL version 1.2.3. Branch builds keep the default from NppHl7.csproj.
+      - name: Work out plugin version
+        id: version
+        shell: pwsh
+        run: |
+          $version = ""
+          if ("${{ github.ref_type }}" -eq "tag") {
+            if ("${{ github.ref_name }}" -notmatch '^v(\d+(\.\d+){1,3})$') {
+              Write-Error "Release tags must look like v1.2.3 (up to four numbers), got '${{ github.ref_name }}'."
+              exit 1
+            }
+            $version = $Matches[1]
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          if ($version) { "DLL version: $version" } else { "Branch build: default DLL version" }
+
       - name: Set up .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -26,7 +42,22 @@ jobs:
         uses: microsoft/setup-msbuild@v3.0.0
 
       - name: Build plugin (x64)
-        run: msbuild src/NppHl7/NppHl7.csproj -restore -p:Configuration=Release -p:Platform=x64 -verbosity:minimal
+        shell: pwsh
+        run: |
+          $versionArg = if ("${{ steps.version.outputs.version }}") { "-p:PluginVersion=${{ steps.version.outputs.version }}" } else { $null }
+          msbuild src/NppHl7/NppHl7.csproj -restore -p:Configuration=Release -p:Platform=x64 -verbosity:minimal $versionArg
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Check DLL version
+        if: steps.version.outputs.version != ''
+        shell: pwsh
+        run: |
+          $actual = (Get-Item src/NppHl7/bin/Release-x64/NppHl7.dll).VersionInfo.FileVersion
+          "NppHl7.dll file version: $actual"
+          if ($actual -ne "${{ steps.version.outputs.version }}") {
+            Write-Error "Expected ${{ steps.version.outputs.version }}, got $actual"
+            exit 1
+          }
 
       - name: Upload plugin DLL
         uses: actions/upload-artifact@v7
