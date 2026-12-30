@@ -8,11 +8,16 @@ namespace Kbg.NppPluginNET
     class Main
     {
         internal const string PluginName = "NppHl7";
+        internal const int IdShowTree = 0;
         private const int ScUpdateSelection = 0x2;
+        private const int ScModTextChanged = 0x1 | 0x2; // SC_MOD_INSERTTEXT | SC_MOD_DELETETEXT
+
+        private static TreeForm _treeForm;
 
         internal static void CommandMenuInit()
         {
-            PluginBase.SetCommand(0, "About NppHl7", ShowAbout);
+            PluginBase.SetCommand(IdShowTree, "Show message tree", ToggleTree);
+            PluginBase.SetCommand(1, "About NppHl7", ShowAbout);
         }
 
         internal static void SetToolBarIcons() { }
@@ -22,17 +27,41 @@ namespace Kbg.NppPluginNET
         public static void OnNotification(ScNotification notification)
         {
             uint code = notification.Header.Code;
-            if (code == (uint)SciMsg.SCN_UPDATEUI && (notification.Updated & ScUpdateSelection) != 0)
-                StatusBarUpdater.OnCaretMoved();
-            else if (code == (uint)NppMsg.NPPN_BUFFERACTIVATED)
-                StatusBarUpdater.OnCaretMoved();
+            switch (code)
+            {
+                case (uint)SciMsg.SCN_UPDATEUI:
+                    if ((notification.Updated & ScUpdateSelection) != 0)
+                        StatusBarUpdater.OnCaretMoved();
+                    break;
+                case (uint)SciMsg.SCN_MODIFIED:
+                    if ((notification.ModificationType & ScModTextChanged) != 0 && _treeForm != null)
+                        _treeForm.OnTextChanged();
+                    break;
+                case (uint)NppMsg.NPPN_GLOBALMODIFIED:
+                    if (_treeForm != null)
+                        _treeForm.OnTextChanged();
+                    break;
+                case (uint)NppMsg.NPPN_BUFFERACTIVATED:
+                    StatusBarUpdater.OnCaretMoved();
+                    if (_treeForm != null)
+                        _treeForm.RefreshFromEditor();
+                    break;
+            }
+        }
+
+        static void ToggleTree()
+        {
+            if (_treeForm == null)
+                _treeForm = new TreeForm();
+            _treeForm.Toggle();
         }
 
         static void ShowAbout()
         {
             MessageBox.Show(
                 "NppHl7 – HL7 v2 helper for Notepad++\r\n\r\n" +
-                "Status bar: shows the HL7 path and field name at the caret (HL7 2.5 names).",
+                "• Status bar: HL7 path and field name at the caret (HL7 2.5 names)\r\n" +
+                "• Show message tree: segments, fields and components; click to select",
                 PluginName, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
