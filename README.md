@@ -59,3 +59,23 @@ CMP	XPN.1	Family Name
 ```
 
 `FLD` rows give the field's data type; component names are looked up through that type (`CMP` rows). Rebuild the plugin after editing.
+
+## Release notes
+
+### v0.1.1 (2026-12-30)
+
+- The DLL's file version now matches the release tag (this release reports 0.1.1; v0.1.0's DLL reported 0.1.0 by coincidence).
+- Release builds check the DLL version before publishing, and fail on tags that aren't `v` followed by 2–4 numbers.
+- No changes to how the plugin behaves in Notepad++.
+
+### v0.1.0 (2026-12-30)
+
+First release.
+
+- **Status bar:** shows the HL7 path and HL7 2.5 field name at the caret, e.g. `PID-5.1  Patient Name – Family Name`, including repetitions (`PID-3[2].1`) and subcomponents (`OBX-5.1.2`). Leaves the status bar alone on non-HL7 lines.
+- **Message tree:** docked panel of messages › segments › fields › repetitions › components; click a node to select its text. Children load on expand, open nodes are kept across refreshes, it refreshes while typing only for files up to 1 MB, and it isn't built for files over 5 MB.
+- **Format message:** one segment per line in the file's line-ending style, for the selection or the whole file, undone with one Ctrl+Z.
+- Separators are read from each message's MSH, so custom delimiters and files with several messages work. Accented text in UTF-8 and ANSI files lands on the right field.
+- Dictionary: HL7 2.5 names for MSH, EVN, PID, PD1, NK1, PV1, PV2, OBR, OBX, ORC, AL1, DG1, IN1, NTE and common data types. Written from knowledge of the standard, not copied from it; spot-check against your copy.
+
+Known limitations: cursor moves are slow on lines several MB long; the status bar isn't refreshed after a Delete that doesn't move the cursor; Format gives no feedback when there's nothing to change; a prose line starting with "MSH" is treated as a message header.
