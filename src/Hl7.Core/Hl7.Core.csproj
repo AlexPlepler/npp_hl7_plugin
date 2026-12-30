@@ -7,4 +7,8 @@
     <RootNamespace>Hl7.Core</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data\hl7-v25.tsv" LogicalName="Hl7.Core.Data.hl7-v25.tsv" />
+  </ItemGroup>
+
 </Project>

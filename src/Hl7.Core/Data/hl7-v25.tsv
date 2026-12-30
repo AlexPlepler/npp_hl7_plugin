@@ -1,0 +1,553 @@
+# HL7 v2.5 dictionary for NppHl7.
+# SEG<TAB>code<TAB>name | FLD<TAB>SEG-n<TAB>datatype<TAB>name | CMP<TAB>TYPE.n<TAB>name
+SEG	MSH	Message Header
+FLD	MSH-1	ST	Field Separator
+FLD	MSH-2	ST	Encoding Characters
+FLD	MSH-3	HD	Sending Application
+FLD	MSH-4	HD	Sending Facility
+FLD	MSH-5	HD	Receiving Application
+FLD	MSH-6	HD	Receiving Facility
+FLD	MSH-7	TS	Date/Time of Message
+FLD	MSH-8	ST	Security
+FLD	MSH-9	MSG	Message Type
+FLD	MSH-10	ST	Message Control ID
+FLD	MSH-11	PT	Processing ID
+FLD	MSH-12	VID	Version ID
+FLD	MSH-13	NM	Sequence Number
+FLD	MSH-14	ST	Continuation Pointer
+FLD	MSH-15	ID	Accept Acknowledgment Type
+FLD	MSH-16	ID	Application Acknowledgment Type
+FLD	MSH-17	ID	Country Code
+FLD	MSH-18	ID	Character Set
+FLD	MSH-19	CE	Principal Language of Message
+FLD	MSH-20	ID	Alternate Character Set Handling Scheme
+FLD	MSH-21	EI	Message Profile Identifier
+SEG	EVN	Event Type
+FLD	EVN-1	ID	Event Type Code
+FLD	EVN-2	TS	Recorded Date/Time
+FLD	EVN-3	TS	Date/Time Planned Event
+FLD	EVN-4	IS	Event Reason Code
+FLD	EVN-5	XCN	Operator ID
+FLD	EVN-6	TS	Event Occurred
+FLD	EVN-7	HD	Event Facility
+SEG	PID	Patient Identification
+FLD	PID-1	SI	Set ID - PID
+FLD	PID-2	CX	Patient ID
+FLD	PID-3	CX	Patient Identifier List
+FLD	PID-4	CX	Alternate Patient ID - PID
+FLD	PID-5	XPN	Patient Name
+FLD	PID-6	XPN	Mother's Maiden Name
+FLD	PID-7	TS	Date/Time of Birth
+FLD	PID-8	IS	Administrative Sex
+FLD	PID-9	XPN	Patient Alias
+FLD	PID-10	CE	Race
+FLD	PID-11	XAD	Patient Address
+FLD	PID-12	IS	County Code
+FLD	PID-13	XTN	Phone Number - Home
+FLD	PID-14	XTN	Phone Number - Business
+FLD	PID-15	CE	Primary Language
+FLD	PID-16	CE	Marital Status
+FLD	PID-17	CE	Religion
+FLD	PID-18	CX	Patient Account Number
+FLD	PID-19	ST	SSN Number - Patient
+FLD	PID-20	DLN	Driver's License Number - Patient
+FLD	PID-21	CX	Mother's Identifier
+FLD	PID-22	CE	Ethnic Group
+FLD	PID-23	ST	Birth Place
+FLD	PID-24	ID	Multiple Birth Indicator
+FLD	PID-25	NM	Birth Order
+FLD	PID-26	CE	Citizenship
+FLD	PID-27	CE	Veterans Military Status
+FLD	PID-28	CE	Nationality
+FLD	PID-29	TS	Patient Death Date and Time
+FLD	PID-30	ID	Patient Death Indicator
+FLD	PID-31	ID	Identity Unknown Indicator
+FLD	PID-32	IS	Identity Reliability Code
+FLD	PID-33	TS	Last Update Date/Time
+FLD	PID-34	HD	Last Update Facility
+FLD	PID-35	CE	Species Code
+FLD	PID-36	CE	Breed Code
+FLD	PID-37	ST	Strain
+FLD	PID-38	CE	Production Class Code
+FLD	PID-39	CWE	Tribal Citizenship
+SEG	PD1	Patient Additional Demographic
+FLD	PD1-1	IS	Living Dependency
+FLD	PD1-2	IS	Living Arrangement
+FLD	PD1-3	XON	Patient Primary Facility
+FLD	PD1-4	XCN	Patient Primary Care Provider Name & ID No.
+FLD	PD1-5	IS	Student Indicator
+FLD	PD1-6	IS	Handicap
+FLD	PD1-7	IS	Living Will Code
+FLD	PD1-8	IS	Organ Donor Code
+FLD	PD1-9	ID	Separate Bill
+FLD	PD1-10	CX	Duplicate Patient
+FLD	PD1-11	CE	Publicity Code
+FLD	PD1-12	ID	Protection Indicator
+FLD	PD1-13	DT	Protection Indicator Effective Date
+FLD	PD1-14	XON	Place of Worship
+FLD	PD1-15	CE	Advance Directive Code
+FLD	PD1-16	IS	Immunization Registry Status
+FLD	PD1-17	DT	Immunization Registry Status Effective Date
+FLD	PD1-18	DT	Publicity Code Effective Date
+FLD	PD1-19	IS	Military Branch
+FLD	PD1-20	IS	Military Rank/Grade
+FLD	PD1-21	IS	Military Status
+SEG	NK1	Next of Kin / Associated Parties
+FLD	NK1-1	SI	Set ID - NK1
+FLD	NK1-2	XPN	Name
+FLD	NK1-3	CE	Relationship
+FLD	NK1-4	XAD	Address
+FLD	NK1-5	XTN	Phone Number
+FLD	NK1-6	XTN	Business Phone Number
+FLD	NK1-7	CE	Contact Role
+FLD	NK1-8	DT	Start Date
+FLD	NK1-9	DT	End Date
+FLD	NK1-10	ST	Next of Kin / Associated Parties Job Title
+FLD	NK1-11	JCC	Next of Kin / Associated Parties Job Code/Class
+FLD	NK1-12	CX	Next of Kin / Associated Parties Employee Number
+FLD	NK1-13	XON	Organization Name - NK1
+FLD	NK1-14	CE	Marital Status
+FLD	NK1-15	IS	Administrative Sex
+FLD	NK1-16	TS	Date/Time of Birth
+FLD	NK1-17	IS	Living Dependency
+FLD	NK1-18	IS	Ambulatory Status
+FLD	NK1-19	CE	Citizenship
+FLD	NK1-20	CE	Primary Language
+FLD	NK1-21	IS	Living Arrangement
+FLD	NK1-22	CE	Publicity Code
+FLD	NK1-23	ID	Protection Indicator
+FLD	NK1-24	IS	Student Indicator
+FLD	NK1-25	CE	Religion
+FLD	NK1-26	XPN	Mother's Maiden Name
+FLD	NK1-27	CE	Nationality
+FLD	NK1-28	CE	Ethnic Group
+FLD	NK1-29	CE	Contact Reason
+FLD	NK1-30	XPN	Contact Person's Name
+FLD	NK1-31	XTN	Contact Person's Telephone Number
+FLD	NK1-32	XAD	Contact Person's Address
+FLD	NK1-33	CX	Next of Kin/Associated Party's Identifiers
+FLD	NK1-34	IS	Job Status
+FLD	NK1-35	CE	Race
+FLD	NK1-36	IS	Handicap
+FLD	NK1-37	ST	Contact Person Social Security Number
+FLD	NK1-38	ST	Next of Kin Birth Place
+FLD	NK1-39	IS	VIP Indicator
+SEG	PV1	Patient Visit
+FLD	PV1-1	SI	Set ID - PV1
+FLD	PV1-2	IS	Patient Class
+FLD	PV1-3	PL	Assigned Patient Location
+FLD	PV1-4	IS	Admission Type
+FLD	PV1-5	CX	Preadmit Number
+FLD	PV1-6	PL	Prior Patient Location
+FLD	PV1-7	XCN	Attending Doctor
+FLD	PV1-8	XCN	Referring Doctor
+FLD	PV1-9	XCN	Consulting Doctor
+FLD	PV1-10	IS	Hospital Service
+FLD	PV1-11	PL	Temporary Location
+FLD	PV1-12	IS	Preadmit Test Indicator
+FLD	PV1-13	IS	Re-admission Indicator
+FLD	PV1-14	IS	Admit Source
+FLD	PV1-15	IS	Ambulatory Status
+FLD	PV1-16	IS	VIP Indicator
+FLD	PV1-17	XCN	Admitting Doctor
+FLD	PV1-18	IS	Patient Type
+FLD	PV1-19	CX	Visit Number
+FLD	PV1-20	FC	Financial Class
+FLD	PV1-21	IS	Charge Price Indicator
+FLD	PV1-22	IS	Courtesy Code
+FLD	PV1-23	IS	Credit Rating
+FLD	PV1-24	IS	Contract Code
+FLD	PV1-25	DT	Contract Effective Date
+FLD	PV1-26	NM	Contract Amount
+FLD	PV1-27	NM	Contract Period
+FLD	PV1-28	IS	Interest Code
+FLD	PV1-29	IS	Transfer to Bad Debt Code
+FLD	PV1-30	DT	Transfer to Bad Debt Date
+FLD	PV1-31	IS	Bad Debt Agency Code
+FLD	PV1-32	NM	Bad Debt Transfer Amount
+FLD	PV1-33	NM	Bad Debt Recovery Amount
+FLD	PV1-34	IS	Delete Account Indicator
+FLD	PV1-35	DT	Delete Account Date
+FLD	PV1-36	IS	Discharge Disposition
+FLD	PV1-37	DLD	Discharged to Location
+FLD	PV1-38	CE	Diet Type
+FLD	PV1-39	IS	Servicing Facility
+FLD	PV1-40	IS	Bed Status
+FLD	PV1-41	IS	Account Status
+FLD	PV1-42	PL	Pending Location
+FLD	PV1-43	PL	Prior Temporary Location
+FLD	PV1-44	TS	Admit Date/Time
+FLD	PV1-45	TS	Discharge Date/Time
+FLD	PV1-46	NM	Current Patient Balance
+FLD	PV1-47	NM	Total Charges
+FLD	PV1-48	NM	Total Adjustments
+FLD	PV1-49	NM	Total Payments
+FLD	PV1-50	CX	Alternate Visit ID
+FLD	PV1-51	IS	Visit Indicator
+FLD	PV1-52	XCN	Other Healthcare Provider
+SEG	PV2	Patient Visit - Additional Information
+FLD	PV2-1	PL	Prior Pending Location
+FLD	PV2-2	CE	Accommodation Code
+FLD	PV2-3	CE	Admit Reason
+FLD	PV2-4	CE	Transfer Reason
+FLD	PV2-5	ST	Patient Valuables
+FLD	PV2-6	ST	Patient Valuables Location
+FLD	PV2-7	IS	Visit User Code
+FLD	PV2-8	TS	Expected Admit Date/Time
+FLD	PV2-9	TS	Expected Discharge Date/Time
+FLD	PV2-10	NM	Estimated Length of Inpatient Stay
+FLD	PV2-11	NM	Actual Length of Inpatient Stay
+FLD	PV2-12	ST	Visit Description
+FLD	PV2-13	XCN	Referral Source Code
+FLD	PV2-14	DT	Previous Service Date
+FLD	PV2-15	ID	Employment Illness Related Indicator
+FLD	PV2-16	IS	Purge Status Code
+FLD	PV2-17	DT	Purge Status Date
+FLD	PV2-18	IS	Special Program Code
+FLD	PV2-19	ID	Retention Indicator
+FLD	PV2-20	NM	Expected Number of Insurance Plans
+FLD	PV2-21	IS	Visit Publicity Code
+FLD	PV2-22	ID	Visit Protection Indicator
+FLD	PV2-23	XON	Clinic Organization Name
+FLD	PV2-24	IS	Patient Status Code
+FLD	PV2-25	IS	Visit Priority Code
+FLD	PV2-26	DT	Previous Treatment Date
+FLD	PV2-27	IS	Expected Discharge Disposition
+FLD	PV2-28	DT	Signature on File Date
+FLD	PV2-29	DT	First Similar Illness Date
+FLD	PV2-30	CE	Patient Charge Adjustment Code
+FLD	PV2-31	IS	Recurring Service Code
+FLD	PV2-32	ID	Billing Media Code
+FLD	PV2-33	TS	Expected Surgery Date and Time
+FLD	PV2-34	ID	Military Partnership Code
+FLD	PV2-35	ID	Military Non-Availability Code
+FLD	PV2-36	ID	Newborn Baby Indicator
+FLD	PV2-37	ID	Baby Detained Indicator
+FLD	PV2-38	CE	Mode of Arrival Code
+FLD	PV2-39	CE	Recreational Drug Use Code
+FLD	PV2-40	CE	Admission Level of Care Code
+FLD	PV2-41	CE	Precaution Code
+FLD	PV2-42	CE	Patient Condition Code
+FLD	PV2-43	IS	Living Will Code
+FLD	PV2-44	IS	Organ Donor Code
+FLD	PV2-45	CE	Advance Directive Code
+FLD	PV2-46	DT	Patient Status Effective Date
+FLD	PV2-47	TS	Expected LOA Return Date/Time
+FLD	PV2-48	TS	Expected Pre-admission Testing Date/Time
+FLD	PV2-49	IS	Notify Clergy Code
+SEG	OBR	Observation Request
+FLD	OBR-1	SI	Set ID - OBR
+FLD	OBR-2	EI	Placer Order Number
+FLD	OBR-3	EI	Filler Order Number
+FLD	OBR-4	CE	Universal Service Identifier
+FLD	OBR-5	ID	Priority - OBR
+FLD	OBR-6	TS	Requested Date/Time
+FLD	OBR-7	TS	Observation Date/Time
+FLD	OBR-8	TS	Observation End Date/Time
+FLD	OBR-9	CQ	Collection Volume
+FLD	OBR-10	XCN	Collector Identifier
+FLD	OBR-11	ID	Specimen Action Code
+FLD	OBR-12	CE	Danger Code
+FLD	OBR-13	ST	Relevant Clinical Information
+FLD	OBR-14	TS	Specimen Received Date/Time
+FLD	OBR-15	SPS	Specimen Source
+FLD	OBR-16	XCN	Ordering Provider
+FLD	OBR-17	XTN	Order Callback Phone Number
+FLD	OBR-18	ST	Placer Field 1
+FLD	OBR-19	ST	Placer Field 2
+FLD	OBR-20	ST	Filler Field 1
+FLD	OBR-21	ST	Filler Field 2
+FLD	OBR-22	TS	Results Rpt/Status Chng - Date/Time
+FLD	OBR-23	MOC	Charge to Practice
+FLD	OBR-24	ID	Diagnostic Serv Sect ID
+FLD	OBR-25	ID	Result Status
+FLD	OBR-26	PRL	Parent Result
+FLD	OBR-27	TQ	Quantity/Timing
+FLD	OBR-28	XCN	Result Copies To
+FLD	OBR-29	EIP	Parent
+FLD	OBR-30	ID	Transportation Mode
+FLD	OBR-31	CE	Reason for Study
+FLD	OBR-32	NDL	Principal Result Interpreter
+FLD	OBR-33	NDL	Assistant Result Interpreter
+FLD	OBR-34	NDL	Technician
+FLD	OBR-35	NDL	Transcriptionist
+FLD	OBR-36	TS	Scheduled Date/Time
+FLD	OBR-37	NM	Number of Sample Containers
+FLD	OBR-38	CE	Transport Logistics of Collected Sample
+FLD	OBR-39	CE	Collector's Comment
+FLD	OBR-40	CE	Transport Arrangement Responsibility
+FLD	OBR-41	ID	Transport Arranged
+FLD	OBR-42	ID	Escort Required
+FLD	OBR-43	CE	Planned Patient Transport Comment
+FLD	OBR-44	CE	Procedure Code
+FLD	OBR-45	CE	Procedure Code Modifier
+FLD	OBR-46	CE	Placer Supplemental Service Information
+FLD	OBR-47	CE	Filler Supplemental Service Information
+FLD	OBR-48	CWE	Medically Necessary Duplicate Procedure Reason
+FLD	OBR-49	IS	Result Handling
+SEG	OBX	Observation/Result
+FLD	OBX-1	SI	Set ID - OBX
+FLD	OBX-2	ID	Value Type
+FLD	OBX-3	CE	Observation Identifier
+FLD	OBX-4	ST	Observation Sub-ID
+FLD	OBX-5	varies	Observation Value
+FLD	OBX-6	CE	Units
+FLD	OBX-7	ST	References Range
+FLD	OBX-8	IS	Abnormal Flags
+FLD	OBX-9	NM	Probability
+FLD	OBX-10	ID	Nature of Abnormal Test
+FLD	OBX-11	ID	Observation Result Status
+FLD	OBX-12	TS	Effective Date of Reference Range
+FLD	OBX-13	ST	User Defined Access Checks
+FLD	OBX-14	TS	Date/Time of the Observation
+FLD	OBX-15	CE	Producer's ID
+FLD	OBX-16	XCN	Responsible Observer
+FLD	OBX-17	CE	Observation Method
+FLD	OBX-18	EI	Equipment Instance Identifier
+FLD	OBX-19	TS	Date/Time of the Analysis
+SEG	ORC	Common Order
+FLD	ORC-1	ID	Order Control
+FLD	ORC-2	EI	Placer Order Number
+FLD	ORC-3	EI	Filler Order Number
+FLD	ORC-4	EI	Placer Group Number
+FLD	ORC-5	ID	Order Status
+FLD	ORC-6	ID	Response Flag
+FLD	ORC-7	TQ	Quantity/Timing
+FLD	ORC-8	EIP	Parent
+FLD	ORC-9	TS	Date/Time of Transaction
+FLD	ORC-10	XCN	Entered By
+FLD	ORC-11	XCN	Verified By
+FLD	ORC-12	XCN	Ordering Provider
+FLD	ORC-13	PL	Enterer's Location
+FLD	ORC-14	XTN	Call Back Phone Number
+FLD	ORC-15	TS	Order Effective Date/Time
+FLD	ORC-16	CE	Order Control Code Reason
+FLD	ORC-17	CE	Entering Organization
+FLD	ORC-18	CE	Entering Device
+FLD	ORC-19	XCN	Action By
+FLD	ORC-20	CE	Advanced Beneficiary Notice Code
+FLD	ORC-21	XON	Ordering Facility Name
+FLD	ORC-22	XAD	Ordering Facility Address
+FLD	ORC-23	XTN	Ordering Facility Phone Number
+FLD	ORC-24	XAD	Ordering Provider Address
+FLD	ORC-25	CWE	Order Status Modifier
+FLD	ORC-26	CWE	Advanced Beneficiary Notice Override Reason
+FLD	ORC-27	TS	Filler's Expected Availability Date/Time
+FLD	ORC-28	CWE	Confidentiality Code
+FLD	ORC-29	CWE	Order Type
+FLD	ORC-30	CNE	Enterer Authorization Mode
+FLD	ORC-31	CWE	Parent Universal Service Identifier
+SEG	AL1	Patient Allergy Information
+FLD	AL1-1	SI	Set ID - AL1
+FLD	AL1-2	CE	Allergen Type Code
+FLD	AL1-3	CE	Allergen Code/Mnemonic/Description
+FLD	AL1-4	CE	Allergy Severity Code
+FLD	AL1-5	ST	Allergy Reaction Code
+FLD	AL1-6	DT	Identification Date
+SEG	DG1	Diagnosis
+FLD	DG1-1	SI	Set ID - DG1
+FLD	DG1-2	ID	Diagnosis Coding Method
+FLD	DG1-3	CE	Diagnosis Code - DG1
+FLD	DG1-4	ST	Diagnosis Description
+FLD	DG1-5	TS	Diagnosis Date/Time
+FLD	DG1-6	IS	Diagnosis Type
+FLD	DG1-7	CE	Major Diagnostic Category
+FLD	DG1-8	CE	Diagnostic Related Group
+FLD	DG1-9	ID	DRG Approval Indicator
+FLD	DG1-10	IS	DRG Grouper Review Code
+FLD	DG1-11	CE	Outlier Type
+FLD	DG1-12	NM	Outlier Days
+FLD	DG1-13	CP	Outlier Cost
+FLD	DG1-14	ST	Grouper Version and Type
+FLD	DG1-15	ID	Diagnosis Priority
+FLD	DG1-16	XCN	Diagnosing Clinician
+FLD	DG1-17	IS	Diagnosis Classification
+FLD	DG1-18	ID	Confidential Indicator
+FLD	DG1-19	TS	Attestation Date/Time
+FLD	DG1-20	EI	Diagnosis Identifier
+FLD	DG1-21	ID	Diagnosis Action Code
+SEG	IN1	Insurance
+FLD	IN1-1	SI	Set ID - IN1
+FLD	IN1-2	CE	Insurance Plan ID
+FLD	IN1-3	CX	Insurance Company ID
+FLD	IN1-4	XON	Insurance Company Name
+FLD	IN1-5	XAD	Insurance Company Address
+FLD	IN1-6	XPN	Insurance Co Contact Person
+FLD	IN1-7	XTN	Insurance Co Phone Number
+FLD	IN1-8	ST	Group Number
+FLD	IN1-9	XON	Group Name
+FLD	IN1-10	CX	Insured's Group Emp ID
+FLD	IN1-11	XON	Insured's Group Emp Name
+FLD	IN1-12	DT	Plan Effective Date
+FLD	IN1-13	DT	Plan Expiration Date
+FLD	IN1-14	AUI	Authorization Information
+FLD	IN1-15	IS	Plan Type
+FLD	IN1-16	XPN	Name of Insured
+FLD	IN1-17	CE	Insured's Relationship to Patient
+FLD	IN1-18	TS	Insured's Date of Birth
+FLD	IN1-19	XAD	Insured's Address
+FLD	IN1-20	IS	Assignment of Benefits
+FLD	IN1-21	IS	Coordination of Benefits
+FLD	IN1-22	ST	Coord of Ben. Priority
+FLD	IN1-23	ID	Notice of Admission Flag
+FLD	IN1-24	DT	Notice of Admission Date
+FLD	IN1-25	ID	Report of Eligibility Flag
+FLD	IN1-26	DT	Report of Eligibility Date
+FLD	IN1-27	IS	Release Information Code
+FLD	IN1-28	ST	Pre-Admit Cert (PAC)
+FLD	IN1-29	TS	Verification Date/Time
+FLD	IN1-30	XCN	Verification By
+FLD	IN1-31	IS	Type of Agreement Code
+FLD	IN1-32	IS	Billing Status
+FLD	IN1-33	NM	Lifetime Reserve Days
+FLD	IN1-34	NM	Delay Before L.R. Day
+FLD	IN1-35	IS	Company Plan Code
+FLD	IN1-36	ST	Policy Number
+FLD	IN1-37	CP	Policy Deductible
+FLD	IN1-38	CP	Policy Limit - Amount
+FLD	IN1-39	NM	Policy Limit - Days
+FLD	IN1-40	CP	Room Rate - Semi-Private
+FLD	IN1-41	CP	Room Rate - Private
+FLD	IN1-42	CE	Insured's Employment Status
+FLD	IN1-43	IS	Insured's Administrative Sex
+FLD	IN1-44	XAD	Insured's Employer's Address
+FLD	IN1-45	ST	Verification Status
+FLD	IN1-46	IS	Prior Insurance Plan ID
+FLD	IN1-47	IS	Coverage Type
+FLD	IN1-48	IS	Handicap
+FLD	IN1-49	CX	Insured's ID Number
+FLD	IN1-50	ID	Signature Code
+FLD	IN1-51	DT	Signature Code Date
+FLD	IN1-52	ST	Insured's Birth Place
+FLD	IN1-53	ID	VIP Indicator
+SEG	NTE	Notes and Comments
+FLD	NTE-1	SI	Set ID - NTE
+FLD	NTE-2	ID	Source of Comment
+FLD	NTE-3	FT	Comment
+FLD	NTE-4	CE	Comment Type
+CMP	CX.1	ID Number
+CMP	CX.2	Check Digit
+CMP	CX.3	Check Digit Scheme
+CMP	CX.4	Assigning Authority
+CMP	CX.5	Identifier Type Code
+CMP	CX.6	Assigning Facility
+CMP	CX.7	Effective Date
+CMP	CX.8	Expiration Date
+CMP	CX.9	Assigning Jurisdiction
+CMP	CX.10	Assigning Agency or Department
+CMP	XPN.1	Family Name
+CMP	XPN.2	Given Name
+CMP	XPN.3	Second and Further Given Names or Initials Thereof
+CMP	XPN.4	Suffix (e.g., JR or III)
+CMP	XPN.5	Prefix (e.g., DR)
+CMP	XPN.6	Degree (e.g., MD)
+CMP	XPN.7	Name Type Code
+CMP	XPN.8	Name Representation Code
+CMP	XPN.9	Name Context
+CMP	XPN.10	Name Validity Range
+CMP	XPN.11	Name Assembly Order
+CMP	XPN.12	Effective Date
+CMP	XPN.13	Expiration Date
+CMP	XPN.14	Professional Suffix
+CMP	XAD.1	Street Address
+CMP	XAD.2	Other Designation
+CMP	XAD.3	City
+CMP	XAD.4	State or Province
+CMP	XAD.5	Zip or Postal Code
+CMP	XAD.6	Country
+CMP	XAD.7	Address Type
+CMP	XAD.8	Other Geographic Designation
+CMP	XAD.9	County/Parish Code
+CMP	XAD.10	Census Tract
+CMP	XAD.11	Address Representation Code
+CMP	XAD.12	Address Validity Range
+CMP	XAD.13	Effective Date
+CMP	XAD.14	Expiration Date
+CMP	XTN.1	Telephone Number
+CMP	XTN.2	Telecommunication Use Code
+CMP	XTN.3	Telecommunication Equipment Type
+CMP	XTN.4	Email Address
+CMP	XTN.5	Country Code
+CMP	XTN.6	Area/City Code
+CMP	XTN.7	Local Number
+CMP	XTN.8	Extension
+CMP	XTN.9	Any Text
+CMP	XTN.10	Extension Prefix
+CMP	XTN.11	Speed Dial Code
+CMP	XTN.12	Unformatted Telephone Number
+CMP	CE.1	Identifier
+CMP	CE.2	Text
+CMP	CE.3	Name of Coding System
+CMP	CE.4	Alternate Identifier
+CMP	CE.5	Alternate Text
+CMP	CE.6	Name of Alternate Coding System
+CMP	CWE.1	Identifier
+CMP	CWE.2	Text
+CMP	CWE.3	Name of Coding System
+CMP	CWE.4	Alternate Identifier
+CMP	CWE.5	Alternate Text
+CMP	CWE.6	Name of Alternate Coding System
+CMP	CWE.7	Coding System Version ID
+CMP	CWE.8	Alternate Coding System Version ID
+CMP	CWE.9	Original Text
+CMP	HD.1	Namespace ID
+CMP	HD.2	Universal ID
+CMP	HD.3	Universal ID Type
+CMP	EI.1	Entity Identifier
+CMP	EI.2	Namespace ID
+CMP	EI.3	Universal ID
+CMP	EI.4	Universal ID Type
+CMP	PL.1	Point of Care
+CMP	PL.2	Room
+CMP	PL.3	Bed
+CMP	PL.4	Facility
+CMP	PL.5	Location Status
+CMP	PL.6	Person Location Type
+CMP	PL.7	Building
+CMP	PL.8	Floor
+CMP	PL.9	Location Description
+CMP	PL.10	Comprehensive Location Identifier
+CMP	PL.11	Assigning Authority for Location
+CMP	XCN.1	ID Number
+CMP	XCN.2	Family Name
+CMP	XCN.3	Given Name
+CMP	XCN.4	Second and Further Given Names or Initials Thereof
+CMP	XCN.5	Suffix (e.g., JR or III)
+CMP	XCN.6	Prefix (e.g., DR)
+CMP	XCN.7	Degree (e.g., MD)
+CMP	XCN.8	Source Table
+CMP	XCN.9	Assigning Authority
+CMP	XCN.10	Name Type Code
+CMP	XCN.11	Identifier Check Digit
+CMP	XCN.12	Check Digit Scheme
+CMP	XCN.13	Identifier Type Code
+CMP	XCN.14	Assigning Facility
+CMP	XCN.15	Name Representation Code
+CMP	XCN.16	Name Context
+CMP	XCN.17	Name Validity Range
+CMP	XCN.18	Name Assembly Order
+CMP	XCN.19	Effective Date
+CMP	XCN.20	Expiration Date
+CMP	XCN.21	Professional Suffix
+CMP	XCN.22	Assigning Jurisdiction
+CMP	XCN.23	Assigning Agency or Department
+CMP	XON.1	Organization Name
+CMP	XON.2	Organization Name Type Code
+CMP	XON.3	ID Number
+CMP	XON.4	Check Digit
+CMP	XON.5	Check Digit Scheme
+CMP	XON.6	Assigning Authority
+CMP	XON.7	Identifier Type Code
+CMP	XON.8	Assigning Facility
+CMP	XON.9	Name Representation Code
+CMP	XON.10	Organization Identifier
+CMP	MSG.1	Message Code
+CMP	MSG.2	Trigger Event
+CMP	MSG.3	Message Structure
+CMP	PT.1	Processing ID
+CMP	PT.2	Processing Mode
+CMP	VID.1	Version ID
+CMP	VID.2	Internationalization Code
+CMP	VID.3	International Version ID
+CMP	TS.1	Time
+CMP	TS.2	Degree of Precision
