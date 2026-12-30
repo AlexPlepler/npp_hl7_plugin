@@ -28,6 +28,8 @@ Build the plugin DLL:
 
 The output is `src\NppHl7\bin\Release-x64\NppHl7.dll`.
 
+GitHub Actions runs the tests and builds the DLL on every push (`.github/workflows/build.yml`). The built DLL is attached to each run as the `NppHl7-x64` artifact.
+
 ## Install
 
 1. Close Notepad++.
