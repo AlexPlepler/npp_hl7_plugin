@@ -4,6 +4,10 @@ namespace Hl7.Core
     public static class PositionLocator
     {
         /// <summary>True for lines like "PID|..." or a bare "EVN": an upper-case letter, two upper-case letters or digits, then the field separator or end of line.</summary>
+        /// <summary>True if the line starts with something shaped like a segment name (e.g. "PID").</summary>
+        public static bool StartsWithSegmentName(string line) =>
+            line != null && line.Length >= 3 && IsUpper(line[0]) && IsUpperOrDigit(line[1]) && IsUpperOrDigit(line[2]);
+
         public static bool IsSegmentLine(string line, Delimiters d)
         {
             if (line == null || line.Length < 3)

@@ -484,3 +484,7 @@ $RECYCLE.BIN/
 *.swp
 
 .superpowers/
+
+src/NppHl7/packages/
+src/NppHl7/bin/
+src/NppHl7/obj/
