@@ -61,5 +61,14 @@ namespace Hl7.Core.Tests
 
         [Fact]
         public void Parse_empty() => Assert.Empty(Hl7Parser.Parse(""));
+
+        [Fact]
+        public void Bare_msh_line_does_not_throw()
+        {
+            var ms = Hl7Parser.Parse(Samples.AdtA01 + "MSH");
+            Assert.Single(ms);
+            Assert.Equal("MSH", ms[0].Segments.Last().Name);
+            Assert.Empty(ms[0].Segments.Last().Fields);
+        }
     }
 }

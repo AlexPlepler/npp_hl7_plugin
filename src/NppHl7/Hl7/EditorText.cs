@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using Hl7.Core;
 using Kbg.NppPluginNET.PluginInfrastructure;
@@ -13,6 +14,23 @@ namespace NppHl7.Hl7
 
         /// <summary>Text of a 0-based line, without its line ending.</summary>
         public static string LineText(int lineNo) => Editor.GetLine(lineNo).TrimEnd('\r', '\n');
+
+        /// <summary>
+        /// First few bytes of a line (enough to recognise an MSH and read its separators), without
+        /// reading or decoding the whole line. Lines can be megabytes long (base64 in OBX-5).
+        /// </summary>
+        public static string LinePrefix(int lineNo, int maxBytes = 16)
+        {
+            var editor = Editor;
+            int start = editor.PositionFromLine(lineNo);
+            int end = Math.Min(editor.GetLineEndPosition(lineNo), start + maxBytes);
+            if (end <= start) return string.Empty;
+            using (var range = new TextRange(start, end, end - start + 1))
+            {
+                editor.GetTextRange(range);
+                return range.lpstrText ?? string.Empty;
+            }
+        }
 
         public static void CurrentLine(out int lineNo, out string text, out int charCol)
         {

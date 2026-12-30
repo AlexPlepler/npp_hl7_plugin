@@ -33,5 +33,9 @@ namespace Hl7.Core.Tests
         [Fact]
         public void Locate_segment_name_only_line() =>
             Assert.Equal("EVN", PositionLocator.Locate("EVN", 3, Delimiters.Default).ToString());
+
+        [Fact]
+        public void Subcomponent_without_component_separator_shows_component_1() =>
+            Assert.Equal("PID-3.1.2", PositionLocator.Locate("PID|1||A&B", 10, Delimiters.Default).ToString());
     }
 }

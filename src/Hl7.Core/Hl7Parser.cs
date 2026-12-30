@@ -48,6 +48,9 @@ namespace Hl7.Core
             var fields = new List<Hl7Field>();
             bool isMsh = name == "MSH";
 
+            if (isMsh && line.Length < 4)
+                return new Hl7Segment(name, lineNo, fields); // bare "MSH" while typing: no fields yet
+
             if (isMsh)
             {
                 // MSH-1 is the separator itself; MSH-2 holds the encoding characters and is never split.

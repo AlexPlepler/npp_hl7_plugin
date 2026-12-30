@@ -53,7 +53,12 @@ namespace Kbg.NppPluginNET
         static void ToggleTree()
         {
             if (_treeForm == null)
+            {
                 _treeForm = new TreeForm();
+                _treeForm.VisibilityChanged += shown =>
+                    Win32.SendMessage(PluginBase.nppData._nppHandle, (uint)NppMsg.NPPM_SETMENUITEMCHECK,
+                        PluginBase._funcItems.Items[IdShowTree]._cmdID, shown ? 1 : 0);
+            }
             _treeForm.Toggle();
         }
 

@@ -21,7 +21,7 @@ namespace NppHl7.Hl7
                 string text;
                 EditorText.CurrentLine(out lineNo, out text, out charCol);
 
-                string status = CaretInfo.StatusText(i => i == lineNo ? text : EditorText.LineText(i), lineNo, charCol, Dictionary);
+                string status = CaretInfo.StatusText(i => i == lineNo ? text : EditorText.LinePrefix(i), lineNo, charCol, Dictionary);
                 if (status != null)
                 {
                     Set(status);

@@ -8,6 +8,14 @@ namespace Hl7.Core
         public static bool StartsWithSegmentName(string line) =>
             line != null && line.Length >= 3 && IsUpper(line[0]) && IsUpperOrDigit(line[1]) && IsUpperOrDigit(line[2]);
 
+        /// <summary>
+        /// Cheap pre-check before knowing the separators: a segment name followed by end of line, or by a
+        /// separator-like character (not a letter, digit or space). Rejects "INFO ...", "SELECT ...", "ERROR: ...".
+        /// </summary>
+        public static bool CouldBeSegmentLine(string line) =>
+            StartsWithSegmentName(line)
+            && (line.Length == 3 || line.StartsWith("MSH") || (!char.IsLetterOrDigit(line[3]) && line[3] != ' '));
+
         public static bool IsSegmentLine(string line, Delimiters d)
         {
             if (line == null || line.Length < 3)
@@ -57,6 +65,8 @@ namespace Hl7.Core
             int repetition = Level(ref fieldText, ref caret, d.Repetition);
             int component = Level(ref fieldText, ref caret, d.Component);
             int subcomponent = Level(ref fieldText, ref caret, d.Subcomponent);
+            if (subcomponent > 0 && component == 0)
+                component = 1; // "A&B" is component 1 split into subcomponents
 
             return new Hl7Path(segment, field, repetition, component, subcomponent);
         }

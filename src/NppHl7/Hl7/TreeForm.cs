@@ -11,8 +11,14 @@ namespace NppHl7.Hl7
     /// <summary>Docked panel listing messages › segments › fields › components. Clicking a node selects its text.</summary>
     internal sealed class TreeForm : Form
     {
-        /// <summary>Above this size the tree is not built, to keep Notepad++ responsive.</summary>
-        public const int MaxDocumentChars = 20 * 1024 * 1024;
+        /// <summary>Above this size the tree is not built at all.</summary>
+        public const int MaxDocumentBytes = 5 * 1024 * 1024;
+        /// <summary>Above this size the tree only refreshes on tab switch or the Refresh button, not while typing.</summary>
+        public const int AutoRefreshMaxBytes = 1024 * 1024;
+
+        private const int WM_NOTIFY = 0x004E;
+        private const uint DMN_CLOSE = 1050 + 1; // DMN_FIRST + 1 (Notepad++ Docking.h)
+        private const string LazyMarker = "\u0001lazy";
 
         private readonly TreeView _tree;
         private readonly Timer _debounce;
@@ -28,8 +34,9 @@ namespace NppHl7.Hl7
             refresh.Click += (s, e) => RefreshFromEditor();
 
             _tree = new TreeView { Dock = DockStyle.Fill, HideSelection = false, BorderStyle = BorderStyle.None };
+            _tree.BeforeExpand += (s, e) => LoadChildren(e.Node);
             _tree.AfterSelect += OnAfterSelect;
-            _tree.NodeMouseClick += (s, e) => { if (e.Button == MouseButtons.Left) SelectInEditor(e.Node, true); };
+            _tree.NodeMouseClick += OnNodeMouseClick;
 
             Controls.Add(_tree);
             Controls.Add(refresh);
@@ -40,6 +47,9 @@ namespace NppHl7.Hl7
 
         public bool IsShown { get; private set; }
 
+        /// <summary>Raised when the panel is shown or hidden (menu, or its own close button).</summary>
+        public event Action<bool> VisibilityChanged;
+
         /// <summary>Shows or hides the panel; the first call registers it with Notepad++'s docking manager.</summary>
         public void Toggle()
         {
@@ -47,23 +57,24 @@ namespace NppHl7.Hl7
             {
                 Register();
                 _registered = true;
-                IsShown = true;
+                SetShown(true);
                 RefreshFromEditor();
                 return;
             }
 
             var npp = new NotepadPPGateway();
             if (IsShown) npp.HideDockingForm(this); else npp.ShowDockingForm(this);
-            IsShown = !IsShown;
+            SetShown(!IsShown);
             if (IsShown) RefreshFromEditor();
         }
 
-        /// <summary>Call on every text change; refreshes 500 ms after typing stops, only while visible.</summary>
+        /// <summary>Call on every text change; refreshes 500 ms after typing stops, only while visible and for smaller files.</summary>
         public void OnTextChanged()
         {
             if (!IsShown) return;
             _debounce.Stop();
-            _debounce.Start();
+            if (EditorText.Editor.GetLength() <= AutoRefreshMaxBytes)
+                _debounce.Start();
         }
 
         public void RefreshFromEditor()
@@ -73,9 +84,9 @@ namespace NppHl7.Hl7
             {
                 var editor = EditorText.Editor;
                 long length = editor.GetLength();
-                if (length > MaxDocumentChars)
+                if (length > MaxDocumentBytes)
                 {
-                    ShowMessage("File too large for the message tree (over 20 MB).");
+                    ShowMessage("File too large for the message tree (over 5 MB).");
                     return;
                 }
                 RefreshFrom(length == 0 ? "" : editor.GetText((int)length + 1));
@@ -94,6 +105,12 @@ namespace NppHl7.Hl7
             ApplyEditorColors();
             List<Hl7TreeNode> roots = Hl7TreeBuilder.Build(Hl7Parser.Parse(documentText), _dictionary);
 
+            // Remember what was open, so editing with the panel visible keeps the user's place.
+            var expanded = new HashSet<string>();
+            CollectExpanded(_tree.Nodes, "", expanded);
+            string selected = _tree.SelectedNode == null ? null : KeyOf(_tree.SelectedNode);
+            bool firstFill = _tree.Nodes.Count == 0 || !(_tree.Nodes[0].Tag is Hl7TreeNode);
+
             _tree.BeginUpdate();
             try
             {
@@ -101,14 +118,38 @@ namespace NppHl7.Hl7
                 if (roots.Count == 0)
                     _tree.Nodes.Add(new TreeNode("No HL7 message (no MSH segment) in this document."));
                 foreach (var root in roots)
-                    _tree.Nodes.Add(ToTreeNode(root));
-                if (roots.Count == 1)
+                    _tree.Nodes.Add(ToLazyTreeNode(root));
+
+                if (firstFill && roots.Count == 1)
                     _tree.Nodes[0].Expand();
+                else
+                    Restore(_tree.Nodes, "", expanded, selected);
             }
             finally
             {
                 _tree.EndUpdate();
             }
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_NOTIFY && m.LParam != IntPtr.Zero)
+            {
+                var header = (ScNotificationHeader)Marshal.PtrToStructure(m.LParam, typeof(ScNotificationHeader));
+                if (header.Code == DMN_CLOSE)
+                {
+                    _debounce.Stop();
+                    SetShown(false);
+                }
+            }
+            base.WndProc(ref m);
+        }
+
+        private void SetShown(bool shown)
+        {
+            IsShown = shown;
+            var handler = VisibilityChanged;
+            if (handler != null) handler(shown);
         }
 
         private void ShowMessage(string text)
@@ -117,12 +158,58 @@ namespace NppHl7.Hl7
             _tree.Nodes.Add(new TreeNode(text));
         }
 
-        private static TreeNode ToTreeNode(Hl7TreeNode node)
+        // Children are created only when a node is expanded: big batches have hundreds of thousands of nodes.
+        private static TreeNode ToLazyTreeNode(Hl7TreeNode node)
         {
             var tn = new TreeNode(node.Text) { Tag = node };
-            foreach (var child in node.Children)
-                tn.Nodes.Add(ToTreeNode(child));
+            if (node.Children.Count > 0)
+                tn.Nodes.Add(new TreeNode(LazyMarker));
             return tn;
+        }
+
+        private static void LoadChildren(TreeNode tn)
+        {
+            if (tn.Nodes.Count != 1 || tn.Nodes[0].Text != LazyMarker) return;
+            var node = (Hl7TreeNode)tn.Tag;
+            tn.Nodes.Clear();
+            foreach (var child in node.Children)
+                tn.Nodes.Add(ToLazyTreeNode(child));
+        }
+
+        private static string KeyOf(TreeNode tn) => tn.Parent == null ? tn.Index.ToString() : KeyOf(tn.Parent) + "/" + tn.Index;
+
+        private static void CollectExpanded(TreeNodeCollection nodes, string prefix, HashSet<string> keys)
+        {
+            foreach (TreeNode tn in nodes)
+            {
+                if (!tn.IsExpanded) continue;
+                string key = prefix + tn.Index;
+                keys.Add(key);
+                CollectExpanded(tn.Nodes, key + "/", keys);
+            }
+        }
+
+        private void Restore(TreeNodeCollection nodes, string prefix, HashSet<string> expanded, string selected)
+        {
+            foreach (TreeNode tn in nodes)
+            {
+                string key = prefix + tn.Index;
+                if (key == selected)
+                    _tree.SelectedNode = tn;
+                if (expanded.Contains(key))
+                {
+                    tn.Expand();
+                    Restore(tn.Nodes, key + "/", expanded, selected);
+                }
+            }
+        }
+
+        private void OnNodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+            var hit = _tree.HitTest(e.Location).Location;
+            if (hit == TreeViewHitTestLocations.Label || hit == TreeViewHitTestLocations.Image)
+                SelectInEditor(e.Node, true);
         }
 
         private void OnAfterSelect(object sender, TreeViewEventArgs e)

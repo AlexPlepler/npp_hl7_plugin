@@ -50,5 +50,16 @@ namespace Hl7.Core.Tests
             Assert.Null(result);
             Assert.Equal(1, reads);
         }
+
+        [Theory]
+        [InlineData("INFO something happened")]
+        [InlineData("SELECT * FROM x")]
+        [InlineData("ERROR: boom")]
+        public void Log_like_lines_read_no_other_lines(string line)
+        {
+            int reads = 0;
+            Assert.Null(CaretInfo.StatusText(i => { reads++; return line; }, 9999, 2, D));
+            Assert.Equal(1, reads);
+        }
     }
 }

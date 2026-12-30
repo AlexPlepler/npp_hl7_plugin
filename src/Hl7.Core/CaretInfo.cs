@@ -14,7 +14,7 @@ namespace Hl7.Core
         {
             string line = TrimEol(getLine(lineNo));
             // Cheap check first, so non-HL7 files never pay for the backward MSH scan.
-            if (!PositionLocator.StartsWithSegmentName(line))
+            if (!PositionLocator.CouldBeSegmentLine(line))
                 return null;
             Delimiters d = FindDelimiters(getLine, lineNo);
 
